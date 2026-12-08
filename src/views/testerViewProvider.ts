@@ -372,7 +372,7 @@ export class TesterViewProvider implements vscode.WebviewViewProvider, vscode.Di
 		<button class="action-btn primary" data-cmd="regexbookmark.run">Run</button>
 		<button class="action-btn" data-cmd="regexbookmark.save">Save</button>
 		<button class="action-btn" data-cmd="regexbookmark.copyAllOccurences">Copy All</button>
-		<button class="action-btn" data-cmd="regexbookmark.moveAllOccurences">Move All</button>
+		<button class="action-btn" data-cmd="regexbookmark.newFileWithAllOccurences">New file with All</button>
 	</div>
 
 	<div id="statusBox" class="status">Open a file in the editor to test.</div>

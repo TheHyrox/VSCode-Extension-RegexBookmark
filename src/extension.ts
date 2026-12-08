@@ -163,9 +163,9 @@ export function activate(context: vscode.ExtensionContext): void {
 		})
 	);
 
-	// 4. moveAllOccurences: copy all occurrences, open a new blank text file and paste them
+	// 4. newFileWithAllOccurences: copy all occurrences, open a new blank text file and paste them
 	context.subscriptions.push(
-		vscode.commands.registerCommand('regexbookmark.moveAllOccurences', async () => {
+		vscode.commands.registerCommand('regexbookmark.newFileWithAllOccurences', async () => {
 			const extracted = await getAllOccurrencesText(testerProvider);
 			if (!extracted) {
 				return;
@@ -179,7 +179,7 @@ export function activate(context: vscode.ExtensionContext): void {
 			});
 
 			vscode.window.showInformationMessage(
-				`Moved ${extracted.count} ${extracted.count === 1 ? 'occurrence' : 'occurrences'} to a new file.`
+				`New file with ${extracted.count} ${extracted.count === 1 ? 'occurrence' : 'occurrences'} created.`
 			);
 		})
 	);

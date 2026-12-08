@@ -56,8 +56,8 @@
         "icon": "$(copy)"
       },
       {
-        "command": "regexbookmark.moveAllOccurences",
-        "title": "RegexBookmark: Move All Occurrences",
+        "command": "regexbookmark.newFileWithAllOccurences",
+        "title": "RegexBookmark: New file with all Occurrences",
         "icon": "$(new-file)"
       },
       {
@@ -118,7 +118,7 @@
           "group": "navigation@3"
         },
         {
-          "command": "regexbookmark.moveAllOccurences",
+          "command": "regexbookmark.newFileWithAllOccurences",
           "when": "view == regexbookmark.testerView",
           "group": "navigation@4"
         },

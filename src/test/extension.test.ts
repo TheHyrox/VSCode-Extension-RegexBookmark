@@ -63,7 +63,7 @@ suite('Extension Test Suite', () => {
 			'regexbookmark.run',
 			'regexbookmark.save',
 			'regexbookmark.copyAllOccurences',
-			'regexbookmark.moveAllOccurences',
+			'regexbookmark.newFileWithAllOccurences',
 		]) {
 			assert.ok(commands.includes(cmd), `Expected command ${cmd} to be registered`);
 		}
