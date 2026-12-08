@@ -12,12 +12,180 @@
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "regexbookmark",
+          "title": "RegexBookmark",
+          "icon": "media/regex-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "regexbookmark": [
+        {
+          "type": "webview",
+          "id": "regexbookmark.testerView",
+          "name": "Regex Tester"
+        },
+        {
+          "id": "regexbookmark.savedView",
+          "name": "Saved Patterns"
+        },
+        {
+          "type": "webview",
+          "id": "regexbookmark.cheatSheetView",
+          "name": "Regex CheatSheet"
+        }
+      ]
+    },
     "commands": [
       {
-        "command": "regexbookmark.helloWorld",
-        "title": "Hello World"
+        "command": "regexbookmark.run",
+        "title": "RegexBookmark: Run",
+        "icon": "$(play)"
+      },
+      {
+        "command": "regexbookmark.save",
+        "title": "RegexBookmark: Save Pattern",
+        "icon": "$(add)"
+      },
+      {
+        "command": "regexbookmark.copyAllOccurences",
+        "title": "RegexBookmark: Copy All Occurrences",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "regexbookmark.moveAllOccurences",
+        "title": "RegexBookmark: Move All Occurrences",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "regexbookmark.loadPattern",
+        "title": "Load Pattern"
+      },
+      {
+        "command": "regexbookmark.editPattern",
+        "title": "Edit Pattern",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "regexbookmark.editTags",
+        "title": "Edit Tags",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "regexbookmark.copyPattern",
+        "title": "Copy Pattern",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "regexbookmark.deletePattern",
+        "title": "Delete Pattern",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "regexbookmark.toggleGroupByTag",
+        "title": "Toggle Group by Tag",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "regexbookmark.filterByTag",
+        "title": "Filter by Tag",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "regexbookmark.clearTagFilter",
+        "title": "Clear Tag Filter",
+        "icon": "$(clear-all)"
       }
-    ]
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "regexbookmark.run",
+          "when": "view == regexbookmark.testerView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "regexbookmark.save",
+          "when": "view == regexbookmark.testerView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "regexbookmark.copyAllOccurences",
+          "when": "view == regexbookmark.testerView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "regexbookmark.moveAllOccurences",
+          "when": "view == regexbookmark.testerView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "regexbookmark.save",
+          "when": "view == regexbookmark.savedView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "regexbookmark.filterByTag",
+          "when": "view == regexbookmark.savedView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "regexbookmark.clearTagFilter",
+          "when": "view == regexbookmark.savedView && regexbookmark.hasTagFilter",
+          "group": "navigation@3"
+        },
+        {
+          "command": "regexbookmark.toggleGroupByTag",
+          "when": "view == regexbookmark.savedView",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "regexbookmark.copyPattern",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "inline@1"
+        },
+        {
+          "command": "regexbookmark.editPattern",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "inline@2"
+        },
+        {
+          "command": "regexbookmark.editTags",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "inline@3"
+        },
+        {
+          "command": "regexbookmark.deletePattern",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "inline@4"
+        },
+        {
+          "command": "regexbookmark.editPattern",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "1_manage@1"
+        },
+        {
+          "command": "regexbookmark.editTags",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "1_manage@2"
+        },
+        {
+          "command": "regexbookmark.copyPattern",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "1_manage@3"
+        },
+        {
+          "command": "regexbookmark.deletePattern",
+          "when": "view == regexbookmark.savedView && viewItem == pattern",
+          "group": "2_remove@1"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
